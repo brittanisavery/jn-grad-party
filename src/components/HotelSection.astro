@@ -1,154 +1,96 @@
 ---
 import BaseSwiper from "./BaseSwiper.astro";
 import { Image } from "astro:assets";
-import hiltonOakLawn from "@assets/images/hilton-oak-lawn.jpg";
-import sheratonRiverwalk from "@assets/images/sheraton-riverwalk.jpg";
+import marriottBurrRidge from "@assets/images/marriott-burr-ridge.jpg";
 
-const hotels = [
-  {
-    name: "Hilton Chicago/Oak Lawn",
-    address: "9333 S Cicero Ave, Oak Lawn, IL 60453",
-    directions: "https://maps.app.goo.gl/MWoGxaddbN6kQGQ5A",
-    website:
-      "https://www.hilton.com/en/hotels/chioahh-hilton-chicago-oak-lawn/",
-    checkIn: "3:00 PM",
-    checkOut: "11:00 AM",
-    image: hiltonOakLawn,
-    subtitle: "Stylish stay close to Midway Airport",
-    description:
-      "Conveniently located in Oak Lawn, the Hilton Chicago/Oak Lawn hotel is within five miles of Midway Airport, and offers a free airport shuttle. Downtown is easily accessible via the Oak Lawn Metro, a half mile away. During your stay, enjoy South Side staples and cocktails at the restaurant. They also offer modern rooms, an indoor pool, a fitness center, versatile meeting space, and EV charging.",
-  },
-  {
-    name: "Sheraton Grand Chicago Riverwalk",
-    address: "301 E North Water St, Chicago, IL 60611",
-    directions: "https://maps.app.goo.gl/U5wSndhXHmxHavVJ7",
-    website: "https://www.sheraton.com/en/hotels/grand-chicago-riverwalk/",
-    checkIn: "4:00 PM",
-    checkOut: "12:00 PM",
-    image: sheratonRiverwalk,
-    subtitle: "Upscale hotel near Michigan Avenue",
-    description:
-      "Located close to Millennium Park and 875 North Michigan Avenue, Sheraton Grand Chicago Riverwalk provides a grocery/convenience store, a terrace, and a coffee shop/cafe. At the 3 on-site restaurants, enjoy breakfast, lunch, dinner, light fare, and American cuisine. Free WiFi in public areas is available to all guests, along with a garden and dry cleaning/laundry services.",
-  },
-];
+const hotel = {
+  name: "Chicago Marriott Southwest at Burr Ridge",
+  address: "1200 Burr Ridge Parkway, Burr Ridge, IL, 60527",
+  directions: "https://maps.app.goo.gl/KK6GhHr6B4tJQHZFA",
+  website:
+    "https://www.marriott.com/en-us/hotels/chisw-chicago-marriott-southwest-at-burr-ridge/overview/",
+  checkIn: "4:00 PM",
+  checkOut: "11:00 AM",
+  image: marriottBurrRidge,
+  subtitle: "Travel your way at our innovative hotel in Burr Ridge, IL",
+  description:
+    " Our Burr Ridge, IL hotel offers the sophisticated accommodations and amenities you need for a successful stay. Relax and unwind in our design-forward rooms and suites featuring plush Marriott bedding, modern streaming TVs, and in-room mini-fridges. Stay active at our 24-hour fitness center with cardio equipment, free weights, and indoor pool access. Start your morning with breakfast in Burr Ridge at our Acorn Cafe, home to your favorite Starbucks® beverages, or gather at Ciazza Kitchen + Bar for breakfast, dinner, and drinks. Explore nearby Burr Ridge, IL attractions, including SeatGeek Stadium, Brookfield Zoo, and Burr Ridge Village Center. Host meetings, celebrations, and special events in one of our event venues with accommodations for up to 900 guests and AV equipment.",
+};
 ---
 
-<section id="where-to-stay" class="portfolio">
+<section id="where-to-stay" class="one-hotel">
   <div class="section-container">
     <span class="section-tag">Where to Stay</span>
     <h2 class="section-title">Hotel Information</h2>
-    <BaseSwiper sliderName="portfolio">
-      {
-        hotels.map((hotel) => (
-          <div class="swiper-slide">
-            <div class="project-image">
-              <Image
-                class="image after active"
-                src={hotel.image}
-                alt={hotel.name}
-                width={1144}
-                height={800}
-                aria-hidden="false"
-              />
-            </div>
-            <div class="project-info">
-              <div class="info-section">
-                <h3 class="section-subtitle info-title">{hotel.name}</h3>
-                <p class="info-text">
-                  <a
-                    href={hotel.directions}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span class="text-link">{hotel.address}</span>&nbsp;
-                    <span class="icon">open_in_new</span>
-                  </a>
-                  <br />
-                  Check-in: {hotel.checkIn}
-                  <br />
-                  Check-out: {hotel.checkOut}
-                </p>
-              </div>
-              <div class="info-section">
-                <h3 class="section-subtitle info-title">{hotel.subtitle}</h3>
-                <p class="info-text">{hotel.description}</p>
-                <div>
-                  <a
-                    class="btn btn--primary"
-                    href={hotel.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Book Now
-                  </a>
-                </div>
-              </div>
-            </div>
+    <div class="hotel-container">
+      <Image
+        class="image after active"
+        src={hotel.image}
+        alt={hotel.name}
+        width={600}
+        height={400}
+        aria-hidden="false"
+      />
+      <div class="project-info">
+        <div class="info-section">
+          <h3 class="section-subtitle info-title">{hotel.name}</h3>
+          <p class="info-text">
+            <a
+              href={hotel.directions}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="text-link">{hotel.address}</span>&nbsp;
+              <span class="icon">open_in_new</span>
+            </a>
+            <br />
+            Check-in: {hotel.checkIn}
+            <br />
+            Check-out: {hotel.checkOut}
+          </p>
+        </div>
+        <div class="info-section">
+          <h3 class="section-subtitle info-title">{hotel.subtitle}</h3>
+          <p class="info-text">{hotel.description}</p>
+          <div>
+            <a
+              class="btn btn--primary"
+              href={hotel.website}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Book Now
+            </a>
           </div>
-        ))
-      }
-    </BaseSwiper>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
-  :global(.portfolio-swiper) {
-    padding-inline: var(--px-64);
-    position: relative;
+  .one-hotel {
+    padding-block: var(--px-56) var(--px-64);
   }
 
-  .swiper-slide {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--px-64);
-    opacity: 0;
-    transform: scale(0.75);
-    transition: all var(--transition-long);
+  .hotel-container {
+    display: flex;
+    flex-direction: row;
+    gap: var(--px-20);
+    margin: 0 25px;
+    margin-bottom: var(--px-40);
   }
-
-  .swiper-slide-active {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .swiper-slide-prev,
-  .swiper-slide-next {
-    opacity: 0;
-    transform: scale(0.75);
-  }
-
   .section-text {
     font-size: clamp(var(--text-xl), 2vw, var(--text-2xl));
     line-height: 1.5;
     margin-bottom: var(--px-64);
   }
 
-  .project-image {
-    position: relative;
-    min-height: 25rem;
-    overflow: hidden;
-  }
-
-  .image {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity var(--transition-long);
-  }
-
-  .image.active {
-    opacity: 1;
-  }
-
   .project-info {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: var(--px-32);
+    gap: var(--px-20);
   }
 
   .info-section {
@@ -175,92 +117,17 @@ const hotels = [
     display: block;
   }
 
-  @media screen and (max-width: 64rem) {
-    .swiper-slide {
-      gap: var(--px-32);
+  @media (max-width: 1024px) {
+    .hotel-container {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
   }
 
   @media screen and (max-width: 55rem) {
-    :global(.portfolio-swiper) {
-      padding-inline: 0;
-    }
-
-    .swiper-slide {
-      grid-template-columns: 1fr;
-      gap: var(--px-32);
-    }
-
     .section-text {
       margin-bottom: var(--px-32);
     }
   }
 </style>
-
-<script>
-  import { initSwiper } from "@utils/initSwiper";
-
-  function initPortfolioSlider() {
-    const portfolioSwiper = initSwiper("portfolio", {
-      spaceBetween: 30,
-      navigation: {
-        nextEl: ".portfolio-next",
-        prevEl: ".portfolio-prev",
-      },
-      pagination: {
-        el: ".portfolio-pagination",
-        type: "fraction",
-        clickable: true,
-      },
-    });
-
-    const updateSlideView = (view: string, slide: HTMLElement) => {
-      const images = slide.querySelectorAll(".image");
-
-      images.forEach((img) => {
-        if (img.classList.contains(view)) {
-          img.classList.add("active");
-          img.setAttribute("aria-hidden", "false");
-        } else {
-          img.classList.remove("active");
-          img.setAttribute("aria-hidden", "true");
-        }
-      });
-    };
-
-    document.addEventListener("click", (e) => {
-      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(
-        ".toggle-btn",
-      );
-      if (!btn) return;
-
-      document.querySelector(".toggle-btn.active")?.classList.remove("active");
-      btn.classList.add("active");
-
-      const view = btn.dataset.view;
-      const currentSlide = portfolioSwiper.slides[portfolioSwiper.activeIndex];
-      if (currentSlide && view) updateSlideView(view, currentSlide);
-    });
-
-    portfolioSwiper.on("slideChangeTransitionStart", () => {
-      const activeSlide = portfolioSwiper.slides[portfolioSwiper.activeIndex];
-      if (activeSlide) updateSlideView("after", activeSlide);
-
-      document.querySelector(".toggle-btn.active")?.classList.remove("active");
-      document
-        .querySelector('.toggle-btn[data-view="after"]')
-        ?.classList.add("active");
-    });
-
-    return () => {
-      portfolioSwiper.destroy();
-    };
-  }
-
-  let cleanup = initPortfolioSlider();
-
-  document.addEventListener("astro:after-swap", () => {
-    if (cleanup) cleanup();
-    cleanup = initPortfolioSlider();
-  });
-</script>
